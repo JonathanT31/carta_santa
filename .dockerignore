@@ -1,0 +1,14 @@
+node_modules
+dist
+server/dist
+.git
+.gitignore
+.env
+.env.*
+!.env.example
+.local-letters.json
+.agents
+stitch_el_buz_n_de_santa
+*.log
+*.md
+!README.md
