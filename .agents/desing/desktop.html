@@ -1,0 +1,675 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>El Buzón de Santa — Escribe tu carta al Polo Norte</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'surface': '#0F2922',
+        'on-surface': '#FAF6F0',
+        'surface-container': '#1C352E',
+        'on-surface-container': '#FAF6F0',
+        'surface-container-high': '#324C44',
+        'on-surface-muted': '#B0CDC2',
+        'parchment': '#FAF6F0',
+        'on-parchment': '#0F2922',
+        'parchment-elevated': '#FFFDF9',
+        'on-parchment-muted': '#4A645B',
+        'primary': '#B91C1C',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#93000B',
+        'on-primary-hover': '#FFFFFF',
+        'accent': '#D4AF37',
+        'on-accent': '#241A00',
+        'accent-soft': '#FFE088',
+        'outline': '#4A645B',
+        'outline-parchment': '#E2D9C5',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"Playfair Display"', 'sans-serif'],
+        'title': ['"Raleway"', 'sans-serif'],
+        'body': ['"Raleway"', 'sans-serif'],
+        'label': ['"Raleway"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '280ms',
+        'surface-exit': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style data-stitch-css-vh="b77334b98cc27797===
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+
+    /* Subtle winter evening bokeh &amp; falling snow */
+    .winter-backdrop {
+      background-image:
+        radial-gradient(circle at 12% 18%, rgba(212, 175, 55, 0.10) 0%, transparent 32%),
+        radial-gradient(circle at 86% 12%, rgba(255, 224, 136, 0.08) 0%, transparent 28%),
+        radial-gradient(circle at 75% 82%, rgba(185, 28, 28, 0.08) 0%, transparent 35%);
+    }
+
+    @keyframes snowDrift {
+      0% { transform: translateY(-10px) translateX(0px); opacity: 0; }
+      15% { opacity: 0.45; }
+      85% { opacity: 0.35; }
+      100% { transform: translateY(100vh) translateX(18px); opacity: 0; }
+    }
+
+    .snowflake {
+      position: fixed;
+      top: -12px;
+      border-radius: 9999px;
+      background-color: rgba(250, 246, 240, 0.55);
+      pointer-events: none;
+      animation: snowDrift linear infinite;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .snowflake { animation: none; opacity: 0.2; }
+    }
+
+    .parchment-shadow {
+      box-shadow: 0 24px 48px -12px rgba(5, 20, 15, 0.6);
+    }
+
+    .airmail-stripe {
+      background-image: repeating-linear-gradient(
+        -45deg,
+        #B91C1C 0px,
+        #B91C1C 10px,
+        transparent 10px,
+        transparent 18px,
+        #D4AF37 18px,
+        #D4AF37 28px,
+        transparent 28px,
+        transparent 36px
+      );
+    }
+  ">
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+
+    /* Subtle winter evening bokeh & falling snow */
+    .winter-backdrop {
+      background-image:
+        radial-gradient(circle at 12% 18%, rgba(212, 175, 55, 0.10) 0%, transparent 32%),
+        radial-gradient(circle at 86% 12%, rgba(255, 224, 136, 0.08) 0%, transparent 28%),
+        radial-gradient(circle at 75% 82%, rgba(185, 28, 28, 0.08) 0%, transparent 35%);
+    }
+
+    @keyframes snowDrift {
+      0% { transform: translateY(-10px) translateX(0px); opacity: 0; }
+      15% { opacity: 0.45; }
+      85% { opacity: 0.35; }
+      100% { transform: translateY(1024px) translateX(18px); opacity: 0; }
+    }
+
+    .snowflake {
+      position: fixed;
+      top: -12px;
+      border-radius: 9999px;
+      background-color: rgba(250, 246, 240, 0.55);
+      pointer-events: none;
+      animation: snowDrift linear infinite;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .snowflake { animation: none; opacity: 0.2; }
+    }
+
+    .parchment-shadow {
+      box-shadow: 0 24px 48px -12px rgba(5, 20, 15, 0.6);
+    }
+
+    .airmail-stripe {
+      background-image: repeating-linear-gradient(
+        -45deg,
+        #B91C1C 0px,
+        #B91C1C 10px,
+        transparent 10px,
+        transparent 18px,
+        #D4AF37 18px,
+        #D4AF37 28px,
+        transparent 28px,
+        transparent 36px
+      );
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] winter-backdrop relative overflow-x-hidden flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Subtle falling snow particles -->
+    <div aria-hidden="true" class="pointer-events-none fixed inset-0 overflow-hidden z-0">
+      <span class="snowflake w-1 h-1 left-[8%]" style="animation-duration: 16s; animation-delay: 0s;"></span>
+      <span class="snowflake w-1.5 h-1.5 left-[22%]" style="animation-duration: 21s; animation-delay: -5s;"></span>
+      <span class="snowflake w-1 h-1 left-[38%]" style="animation-duration: 18s; animation-delay: -9s;"></span>
+      <span class="snowflake w-1.5 h-1.5 left-[54%]" style="animation-duration: 24s; animation-delay: -3s;"></span>
+      <span class="snowflake w-1 h-1 left-[71%]" style="animation-duration: 19s; animation-delay: -12s;"></span>
+      <span class="snowflake w-1.5 h-1.5 left-[88%]" style="animation-duration: 22s; animation-delay: -7s;"></span>
+    </div>
+
+    <!-- Header & Compact Hero -->
+    <header class="relative z-10 max-w-5xl w-full mx-auto px-page-margin pt-gutter-xl pb-gutter-lg">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-gutter-md pb-gutter-lg border-b border-outline">
+        <!-- Brand Emblem -->
+        <div class="flex items-center gap-gutter-md">
+          <div class="w-11 h-11 rounded-full bg-primary border border-accent flex items-center justify-center shadow-md shrink-0">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M3 7.5C3 6.12 4.12 5 5.5 5H18.5C19.88 5 21 6.12 21 7.5V16.5C21 17.88 19.88 19 18.5 19H5.5C4.12 19 3 17.88 3 16.5V7.5Z" stroke="#FFE088" stroke-width="1.6"></path>
+              <path d="M4 7L12 13L20 7" stroke="#FFE088" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path>
+              <circle cx="12" cy="13" r="2.2" fill="#D4AF37"></circle>
+            </svg>
+          </div>
+          <div>
+            <span class="font-headline text-headline-md text-on-surface block">El Buzón de Santa</span>
+            <span class="font-mono text-mono-sm text-accent-soft block">OFICINA POSTAL DEL POLO NORTE</span>
+          </div>
+        </div>
+
+        <!-- Navigation Toggle (Tabs Component) -->
+        <div data-component-id="tabs-with-icon" data-component-type="tabs" data-component-variant="with-icon">
+          <div role="tablist" aria-label="Vistas principales" class="inline-flex items-center gap-gutter-xs bg-surface-container border border-outline p-gutter-xs rounded-full">
+            <button role="tab" id="tab-compose" aria-selected="true" aria-controls="panel-compose" tabindex="0" type="button" onclick="switchView(&#39;compose&#39;)" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-primary text-on-primary font-label text-label-lg transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">edit_note</span>
+              <span data-design-text-token="label-lg">Escribir Carta</span>
+            </button>
+            <button role="tab" id="tab-history" aria-selected="false" aria-controls="panel-history" tabindex="-1" type="button" onclick="switchView(&#39;history&#39;)" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full text-on-surface-muted hover:text-on-surface font-label text-label-lg transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">history</span>
+              <span data-design-text-token="label-lg">Historial de Cartas</span>
+              <span id="history-count-badge" class="ml-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-surface-container-high text-accent-soft font-mono text-mono-sm tabular-nums">3</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Compact Hero Heading -->
+      <div class="pt-gutter-lg max-w-2xl">
+        <h1 class="font-headline text-display-lg text-on-surface text-balance">
+          Escribe tu carta al Polo Norte
+        </h1>
+        <p class="font-body text-body-lg text-on-surface-muted mt-gutter-sm text-pretty">
+          Comparte tus deseos e ilusiones de este año y recibe una respuesta personalizada, sellada y firmada por Santa desde su taller.
+        </p>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="relative z-10 max-w-5xl w-full mx-auto px-page-margin pb-section flex-1">
+
+      <!-- PANEL 1: LETTER COMPOSER + SANTA RESPONSE -->
+      <section id="panel-compose" role="tabpanel" aria-labelledby="tab-compose" class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+
+        <!-- Letter Composer Card (7 cols) -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="lg:col-span-7 bg-parchment text-on-parchment border border-outline-parchment rounded-lg parchment-shadow overflow-hidden">
+          <div class="h-1.5 w-full airmail-stripe opacity-80"></div>
+
+          <form id="letter-form" onsubmit="handleSendLetter(event)" class="p-gutter-xl flex flex-col gap-gutter-lg">
+            <header class="flex items-start justify-between gap-gutter-md border-b border-outline-parchment pb-gutter-md">
+              <div>
+                <h2 class="font-headline text-headline-md text-on-parchment" data-design-text-token="headline-md">Tu Carta Navideña</h2>
+                <p class="font-body text-body-md text-on-parchment-muted mt-gutter-xs" data-design-text-token="body-md">
+                  Completa tu mensaje con calma; los elfos lo entregarán hoy mismo.
+                </p>
+              </div>
+              <span class="material-symbols-outlined text-primary text-headline-lg shrink-0" aria-hidden="true">nest_eco_leaf</span>
+            </header>
+
+            <!-- Name & Age/City Row -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+              <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-lg text-on-parchment" data-design-text-token="label-lg">Nombre</span>
+                <input id="input-name" type="text" required placeholder="¿Cómo te llamas?" class="w-full rounded-md border border-outline-parchment bg-parchment-elevated px-gutter-md py-gutter-sm font-body text-body-md text-on-parchment placeholder:text-on-parchment-muted focus:border-accent focus:ring-1 focus:ring-accent">
+              </label>
+
+              <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-lg text-on-parchment" data-design-text-token="label-lg">Edad o ciudad (opcional)</span>
+                <div class="relative flex items-center">
+                  <span class="material-symbols-outlined absolute left-3 text-on-parchment-muted text-title-md pointer-events-none" aria-hidden="true">location_on</span>
+                  <input id="input-origin" type="text" placeholder="Ej. 8 años, Madrid" class="w-full rounded-md border border-outline-parchment bg-parchment-elevated pl-10 pr-gutter-md py-gutter-sm font-body text-body-md text-on-parchment placeholder:text-on-parchment-muted focus:border-accent focus:ring-1 focus:ring-accent">
+                </div>
+              </label>
+            </div>
+
+            <!-- Tone Selector Pills -->
+            <div class="flex flex-col gap-gutter-sm">
+              <span class="font-label text-label-lg text-on-parchment" data-design-text-token="label-lg">Tono de respuesta de Santa (opcional)</span>
+              <div class="flex flex-wrap items-center gap-gutter-sm" role="group" aria-label="Tono de respuesta de Santa">
+                <button data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" aria-pressed="true" type="button" onclick="selectTone(this, &#39;Clásico y cálido&#39;)" class="tone-pill inline-flex items-center gap-gutter-xs rounded-full px-gutter-md py-gutter-sm border border-primary bg-primary text-on-primary font-label text-label-sm transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+                  <span class="font-label text-label-sm" data-design-text-token="label-sm">Clásico y cálido</span>
+                </button>
+                <button data-component-id="chip-action-unselected" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" onclick="selectTone(this, &#39;Divertido&#39;)" class="tone-pill inline-flex items-center gap-gutter-xs rounded-full px-gutter-md py-gutter-sm border border-outline-parchment bg-parchment-elevated text-on-parchment hover:border-accent font-label text-label-sm transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+                  <span class="font-label text-label-sm" data-design-text-token="label-sm">Divertido</span>
+                </button>
+                <button data-component-id="chip-action-unselected" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" onclick="selectTone(this, &#39;Sabio&#39;)" class="tone-pill inline-flex items-center gap-gutter-xs rounded-full px-gutter-md py-gutter-sm border border-outline-parchment bg-parchment-elevated text-on-parchment hover:border-accent font-label text-label-sm transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+                  <span class="font-label text-label-sm" data-design-text-token="label-sm">Sabio</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Letter Textarea -->
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between">
+                <label for="input-letter" class="font-label text-label-lg text-on-parchment" data-design-text-token="label-lg">Tu mensaje</label>
+                <span id="char-counter" class="font-mono text-mono-sm text-on-parchment-muted tabular-nums" data-design-text-token="mono-sm">0 / 500</span>
+              </div>
+              <textarea id="input-letter" rows="6" maxlength="500" required oninput="updateCharCount()" placeholder="Querido Santa..." class="w-full rounded-md border border-outline-parchment bg-parchment-elevated p-gutter-md font-body text-body-lg text-on-parchment placeholder:text-on-parchment-muted focus:border-accent focus:ring-1 focus:ring-accent resize-y"></textarea>
+            </div>
+
+            <!-- Submit CTA + Loading Status Note -->
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-gutter-md pt-gutter-sm">
+              <button id="submit-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="submit" class="shrink-0 inline-flex items-center justify-center gap-gutter-sm bg-primary hover:bg-primary-hover text-on-primary px-gutter-lg py-gutter-md rounded-full border border-accent shadow-md transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">mark_email_read</span>
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">Enviar carta al Polo Norte</span>
+              </button>
+
+              <p id="sending-status" class="font-body text-body-md text-on-parchment-muted flex items-center gap-gutter-xs" data-design-text-token="body-md">
+                <span class="material-symbols-outlined text-title-md text-primary shrink-0" aria-hidden="true">fireplace</span>
+                <span id="sending-status-text">Respuesta directa desde el taller</span>
+              </p>
+            </div>
+          </form>
+        </article>
+
+        <!-- Santa's Response Card (5 cols) -->
+        <aside id="reply-card-container" class="lg:col-span-5">
+          <article data-component-id="card-reply" data-component-type="card" data-component-variant="elevated" class="bg-parchment-elevated text-on-parchment border border-accent rounded-lg parchment-shadow p-gutter-xl relative">
+            <!-- Official North Pole Stamp -->
+            <div class="flex items-start justify-between gap-gutter-md border-b border-outline-parchment pb-gutter-md mb-gutter-md">
+              <div>
+                <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm border border-accent bg-parchment font-mono text-mono-sm text-on-parchment" data-design-text-token="mono-sm">
+                  <span class="material-symbols-outlined text-body-md text-primary" aria-hidden="true">verified</span>
+                  CORREO AÉREO · POLO NORTE
+                </span>
+                <p id="reply-date" class="font-mono text-mono-sm text-on-parchment-muted mt-gutter-sm tabular-nums" data-design-text-token="mono-sm">19 DIC 2026</p>
+              </div>
+
+              <!-- Wax Seal Emblem -->
+              <div class="w-12 h-12 rounded-full bg-primary border border-accent flex items-center justify-center shrink-0 shadow-sm" aria-hidden="true">
+                <span class="material-symbols-outlined text-on-primary text-headline-md" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+              </div>
+            </div>
+
+            <!-- Reply Loading State (hidden by default) -->
+            <div id="reply-loading" hidden class="py-section flex flex-col items-center justify-center text-center gap-gutter-md">
+              <span class="material-symbols-outlined text-display-lg text-primary animate-pulse" aria-hidden="true">auto_awesome</span>
+              <p class="font-headline text-headline-md text-on-parchment">Santa está leyendo tu carta junto a la chimenea...</p>
+              <p class="font-body text-body-md text-on-parchment-muted">Preparando el sello dorado del Polo Norte.</p>
+            </div>
+
+            <!-- Reply Content -->
+            <div id="reply-content" class="flex flex-col gap-gutter-md">
+              <h3 id="reply-salutation" class="font-headline text-headline-md text-on-parchment" data-design-text-token="headline-md">
+                Querida Sofía,
+              </h3>
+              <p id="reply-body" class="font-body text-body-md text-on-parchment text-pretty leading-relaxed" data-design-text-token="body-md">
+                ¡Ho, ho, ho! Tu carta llegó esta noche entre copos de nieve hasta mi escritorio de madera. Los elfos y yo hemos sonreído mucho al leer tus palabras y tu gran esfuerzo de este año. Sigue cuidando esa curiosidad y generosidad que llevas dentro; la magia de la Navidad vive en los pequeños gestos de cada día.
+              </p>
+              <div class="pt-gutter-sm">
+                <p class="font-headline italic text-headline-md text-primary" data-design-text-token="headline-md">Santa Claus</p>
+                <p id="reply-tone-label" class="font-mono text-mono-sm text-on-parchment-muted mt-gutter-xs" data-design-text-token="mono-sm">TONO: CLÁSICO Y CÁLIDO</p>
+              </div>
+            </div>
+
+            <!-- Reply Actions -->
+            <footer class="mt-gutter-lg pt-gutter-md border-t border-outline-parchment flex flex-wrap items-center gap-gutter-sm">
+              <button data-component-id="button-secondary-with-icon" data-component-type="button" data-component-variant="secondary" type="button" onclick="resetComposer()" class="inline-flex items-center justify-center gap-gutter-xs bg-parchment hover:bg-outline-parchment text-on-parchment px-gutter-md py-gutter-sm rounded-full border border-outline-parchment transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">edit_note</span>
+                <span class="font-label text-label-sm" data-design-text-token="label-sm">Escribir otra carta</span>
+              </button>
+
+              <button id="copy-reply-btn" data-component-id="button-secondary-with-icon" data-component-type="button" data-component-variant="secondary" type="button" onclick="copyReply()" class="inline-flex items-center justify-center gap-gutter-xs bg-parchment hover:bg-outline-parchment text-on-parchment px-gutter-md py-gutter-sm rounded-full border border-outline-parchment transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">content_copy</span>
+                <span id="copy-reply-text" class="font-label text-label-sm" data-design-text-token="label-sm">Copiar respuesta</span>
+              </button>
+            </footer>
+          </article>
+        </aside>
+      </section>
+
+      <!-- PANEL 2: ARCHIVE / HISTORIAL DE CARTAS -->
+      <section id="panel-history" role="tabpanel" aria-labelledby="tab-history" hidden class="flex flex-col gap-gutter-lg">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-gutter-md">
+          <div>
+            <h2 class="font-headline text-headline-lg text-on-surface">Cartas Recientes</h2>
+            <p class="font-body text-body-md text-on-surface-muted mt-gutter-xs">
+              Archivo de cartas enviadas al Polo Norte y las respuestas selladas de Santa.
+            </p>
+          </div>
+          <button type="button" id="toggle-empty-btn" onclick="toggleEmptyArchiveDemo()" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full border border-outline bg-surface-container hover:bg-surface-container-high text-on-surface-muted hover:text-on-surface font-label text-label-sm transition-colors duration-state-change self-start">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">cleaning_services</span>
+            <span id="toggle-empty-label" data-design-text-token="label-sm">Vaciar historial</span>
+          </button>
+        </div>
+
+        <!-- Archive Cards Grid -->
+        <div id="archive-grid" class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-stretch"></div>
+
+        <!-- Empty State -->
+        <div id="archive-empty" hidden class="bg-surface-container border border-outline rounded-lg p-section flex flex-col items-center text-center gap-gutter-md max-w-lg mx-auto my-gutter-lg">
+          <div class="w-16 h-16 rounded-full bg-surface-container-high border border-accent flex items-center justify-center">
+            <span class="material-symbols-outlined text-display-lg text-accent-soft" aria-hidden="true">markunread_mailbox</span>
+          </div>
+          <h3 class="font-headline text-headline-md text-on-surface">Aún no hay cartas guardadas</h3>
+          <p class="font-body text-body-md text-on-surface-muted text-pretty">
+            Cuando envíes tu primera carta al Polo Norte, quedará guardada aquí junto con la respuesta de Santa.
+          </p>
+          <button type="button" onclick="switchView(&#39;compose&#39;)" class="inline-flex items-center gap-gutter-sm bg-primary hover:bg-primary-hover text-on-primary px-gutter-lg py-gutter-sm rounded-full border border-accent font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">edit_note</span>
+            <span data-design-text-token="label-lg">Escribir mi primera carta</span>
+          </button>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    let selectedTone = 'Clásico y cálido';
+    const initialLetters = [
+      {
+        id: '1',
+        name: 'Mateo',
+        origin: '8 años · Madrid',
+        tone: 'Divertido',
+        date: '18 DIC 2026',
+        wish: 'Querido Santa, este año aprendí a montar en bicicleta sin ruedines y compartí mis cromos con mi hermana. Me encantaría un telescopio para ver la luna.',
+        reply: '¡Ho, ho, ho, Mateo! Qué alegría saber lo de tu bicicleta; Rodolfo dice que casi vas tan rápido como nuestro trineo. He anotado ese telescopio en la lista especial del taller para que explores las estrellas desde Madrid.'
+      },
+      {
+        id: '2',
+        name: 'Sofía García',
+        origin: '6 años · Bogotá',
+        tone: 'Clásico y cálido',
+        date: '17 DIC 2026',
+        wish: 'Querido Santa, espero que los renos estén abrigados. Este año ayudé a cuidar las plantas de la abuela y quiero pedir un libro de cuentos ilustrado.',
+        reply: 'Querida Sofía, los renos te mandan un saludo muy cálido con sus bufandas puestas. Cuidar las plantas con tu abuela es un gesto precioso; los elfos ya están envolviendo un libro lleno de historias mágicas para ti.'
+      },
+      {
+        id: '3',
+        name: 'Carlos Méndez',
+        origin: 'Ciudad de México',
+        tone: 'Sabio',
+        date: '15 DIC 2026',
+        wish: 'Querido Santa, no pido juguetes este año, solo salud para mi familia y mucha paz para todos los hogares en esta Navidad.',
+        reply: 'Estimado Carlos, pocas cartas llegan al Polo Norte con un deseo tan noble. La gratitud y el cariño por los tuyos son el verdadero corazón de estas fechas. Que la serenidad y la salud acompañen siempre a tu hogar.'
+      }
+    ];
+
+    let letters = [];
+    try {
+      const saved = localStorage.getItem('buzon_santa_letters');
+      letters = saved ? JSON.parse(saved) : [...initialLetters];
+    } catch (e) {
+      letters = [...initialLetters];
+    }
+
+    function saveLetters() {
+      try {
+        localStorage.setItem('buzon_santa_letters', JSON.stringify(letters));
+      } catch (e) {}
+      document.getElementById('history-count-badge').textContent = letters.length;
+    }
+
+    function switchView(view) {
+      const composePanel = document.getElementById('panel-compose');
+      const historyPanel = document.getElementById('panel-history');
+      const tabCompose = document.getElementById('tab-compose');
+      const tabHistory = document.getElementById('tab-history');
+
+      if (view === 'compose') {
+        composePanel.hidden = false;
+        historyPanel.hidden = true;
+        tabCompose.setAttribute('aria-selected', 'true');
+        tabHistory.setAttribute('aria-selected', 'false');
+        tabCompose.className = 'inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-primary text-on-primary font-label text-label-lg transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent';
+        tabHistory.className = 'inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full text-on-surface-muted hover:text-on-surface font-label text-label-lg transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent';
+      } else {
+        composePanel.hidden = true;
+        historyPanel.hidden = false;
+        tabCompose.setAttribute('aria-selected', 'false');
+        tabHistory.setAttribute('aria-selected', 'true');
+        tabHistory.className = 'inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-primary text-on-primary font-label text-label-lg transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent';
+        tabCompose.className = 'inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full text-on-surface-muted hover:text-on-surface font-label text-label-lg transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent';
+        renderArchive();
+      }
+    }
+
+    function selectTone(btn, tone) {
+      selectedTone = tone;
+      document.querySelectorAll('.tone-pill').forEach(pill => {
+        pill.setAttribute('aria-pressed', 'false');
+        pill.className = 'tone-pill inline-flex items-center gap-gutter-xs rounded-full px-gutter-md py-gutter-sm border border-outline-parchment bg-parchment-elevated text-on-parchment hover:border-accent font-label text-label-sm transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent';
+      });
+      btn.setAttribute('aria-pressed', 'true');
+      btn.className = 'tone-pill inline-flex items-center gap-gutter-xs rounded-full px-gutter-md py-gutter-sm border border-primary bg-primary text-on-primary font-label text-label-sm transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent';
+    }
+
+    function updateCharCount() {
+      const textarea = document.getElementById('input-letter');
+      document.getElementById('char-counter').textContent = `${textarea.value.length} / 500`;
+    }
+
+    function generateSantaReply(name, origin, tone, wish) {
+      const place = origin ? ` hasta ${origin}` : '';
+      if (tone === 'Divertido') {
+        return `¡Ho, ho, ho, ${name}! Tu carta llegó volando en el trineo exprés${place}. Mientras leía tu mensaje, Rodolfo casi tira su taza de chocolate caliente de la emoción. He apuntado tu deseo en mi libreta dorada y los elfos ya están afinando los cascabeles para la gran noche.`;
+      }
+      if (tone === 'Sabio') {
+        return `Querido/a ${name}, he leído con mucha atención cada palabra que enviaste${place}. Más allá de cualquier regalo bajo el árbol, lo que realmente ilumina esta época es la bondad con la que miras el mundo. Guarda esa luz durante todo el año que comienza.`;
+      }
+      return `Querido/a ${name}, ¡qué alegría recibir tu carta${place} esta noche nevada! En el taller hemos guardado tu mensaje con mucho cariño junto a la chimenea. Sigue manteniendo esa ilusión tan bonita; muy pronto escucharás los cascabeles en el cielo.`;
+    }
+
+    function handleSendLetter(e) {
+      e.preventDefault();
+      const name = document.getElementById('input-name').value.trim() || 'Amigo';
+      const origin = document.getElementById('input-origin').value.trim();
+      const wish = document.getElementById('input-letter').value.trim();
+      if (!wish) return;
+
+      const replyContent = document.getElementById('reply-content');
+      const replyLoading = document.getElementById('reply-loading');
+      const statusText = document.getElementById('sending-status-text');
+
+      replyContent.hidden = true;
+      replyLoading.hidden = false;
+      statusText.textContent = 'Santa está leyendo tu carta...';
+
+      setTimeout(() => {
+        const replyText = generateSantaReply(name, origin, selectedTone, wish);
+        const today = '19 DIC 2026';
+
+        document.getElementById('reply-salutation').textContent = `Querido/a ${name},`;
+        document.getElementById('reply-body').textContent = replyText;
+        document.getElementById('reply-date').textContent = today;
+        document.getElementById('reply-tone-label').textContent = `TONO: ${selectedTone.toUpperCase()}`;
+
+        letters.unshift({
+          id: String(Date.now()),
+          name,
+          origin: origin || 'Polo Norte',
+          tone: selectedTone,
+          date: today,
+          wish,
+          reply: replyText
+        });
+        saveLetters();
+
+        replyLoading.hidden = true;
+        replyContent.hidden = false;
+        statusText.textContent = '¡Carta recibida y sellada!';
+      }, 900);
+    }
+
+    function resetComposer() {
+      document.getElementById('letter-form').reset();
+      updateCharCount();
+      document.getElementById('sending-status-text').textContent = 'Respuesta directa desde el taller';
+      document.getElementById('input-name').focus();
+    }
+
+    function copyReply() {
+      const salutation = document.getElementById('reply-salutation').textContent;
+      const body = document.getElementById('reply-body').textContent;
+      const fullText = `${salutation}\n\n${body}\n\nCon cariño,\nSanta Claus`;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(fullText).catch(() => {});
+      }
+      const label = document.getElementById('copy-reply-text');
+      label.textContent = '¡Respuesta copiada!';
+      setTimeout(() => { label.textContent = 'Copiar respuesta'; }, 2000);
+    }
+
+    function renderArchive() {
+      const grid = document.getElementById('archive-grid');
+      const empty = document.getElementById('archive-empty');
+      const toggleLabel = document.getElementById('toggle-empty-label');
+
+      if (letters.length === 0) {
+        grid.innerHTML = '';
+        grid.hidden = true;
+        empty.hidden = false;
+        toggleLabel.textContent = 'Restaurar ejemplos';
+        return;
+      }
+
+      grid.hidden = false;
+      empty.hidden = true;
+      toggleLabel.textContent = 'Vaciar historial';
+
+      grid.innerHTML = letters.map(item => `
+        <article
+          data-component-id="card-action"
+          data-component-type="card"
+          data-component-variant="action"
+          class="bg-surface-container text-on-surface-container border border-outline rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-md h-full"
+        >
+          <header class="flex items-start justify-between gap-gutter-sm">
+            <div>
+              <h3 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">${item.name}</h3>
+              <p class="font-mono text-mono-sm text-accent-soft mt-gutter-xs tabular-nums" data-design-text-token="mono-sm">${item.date} · ${item.origin}</p>
+            </div>
+            <span class="px-gutter-sm py-gutter-xs rounded-full border border-outline bg-surface-container-high font-label text-label-sm text-on-surface-muted">${item.tone}</span>
+          </header>
+          <div class="flex flex-col gap-gutter-sm">
+            <p class="font-body text-body-md text-on-surface-muted text-pretty" data-design-text-token="body-md">${item.wish}</p>
+            <div id="archive-reply-${item.id}" hidden class="mt-gutter-xs p-gutter-md rounded-md bg-parchment text-on-parchment border border-outline-parchment">
+              <p class="font-label text-label-sm text-primary mb-gutter-xs">Respuesta de Santa:</p>
+              <p class="font-body text-body-md text-on-parchment text-pretty">${item.reply}</p>
+            </div>
+          </div>
+          <footer class="pt-gutter-sm border-t border-outline flex items-center justify-end">
+            <button
+              type="button"
+              onclick="toggleArchiveReply('${item.id}', this)"
+              class="inline-flex items-center gap-gutter-xs text-accent-soft hover:text-on-surface font-label text-label-lg transition-colors duration-state-change"
+            >
+              <span data-design-text-token="label-lg">Ver respuesta de Santa</span>
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">expand_more</span>
+            </button>
+          </footer>
+        </article>
+      `).join('');
+    }
+
+    function toggleArchiveReply(id, btn) {
+      const box = document.getElementById(`archive-reply-${id}`);
+      const isHidden = box.hidden;
+      box.hidden = !isHidden;
+      btn.querySelector('span[data-design-text-token]').textContent = isHidden ? 'Ocultar respuesta' : 'Ver respuesta de Santa';
+      btn.querySelector('.material-symbols-outlined').textContent = isHidden ? 'expand_less' : 'expand_more';
+    }
+
+    function toggleEmptyArchiveDemo() {
+      if (letters.length > 0) {
+        letters = [];
+      } else {
+        letters = [...initialLetters];
+      }
+      saveLetters();
+      renderArchive();
+    }
+
+    saveLetters();
+  </script>
+
+
+</body></html>

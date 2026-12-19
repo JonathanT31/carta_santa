@@ -1,0 +1,311 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>El Buzón de Santa — Móvil</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'surface': '#0F2922',
+        'on-surface': '#FAF6F0',
+        'surface-container': '#1C352E',
+        'on-surface-container': '#FAF6F0',
+        'surface-container-high': '#324C44',
+        'on-surface-muted': '#B0CDC2',
+        'parchment': '#FAF6F0',
+        'on-parchment': '#0F2922',
+        'parchment-elevated': '#FFFDF9',
+        'on-parchment-muted': '#4A645B',
+        'primary': '#B91C1C',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#93000B',
+        'on-primary-hover': '#FFFFFF',
+        'accent': '#D4AF37',
+        'on-accent': '#241A00',
+        'accent-soft': '#FFE088',
+        'outline': '#4A645B',
+        'outline-parchment': '#E2D9C5',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"Playfair Display"', 'sans-serif'],
+        'title': ['"Raleway"', 'sans-serif'],
+        'body': ['"Raleway"', 'sans-serif'],
+        'label': ['"Raleway"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '280ms',
+        'surface-exit': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+
+    .winter-backdrop {
+      background-image:
+        radial-gradient(circle at 18% 12%, rgba(212, 175, 55, 0.12) 0%, transparent 38%),
+        radial-gradient(circle at 82% 78%, rgba(185, 28, 28, 0.08) 0%, transparent 40%);
+    }
+
+    .parchment-shadow {
+      box-shadow: 0 20px 40px -12px rgba(5, 20, 15, 0.55);
+    }
+
+    .airmail-stripe {
+      background-image: repeating-linear-gradient(
+        -45deg,
+        #B91C1C 0px,
+        #B91C1C 8px,
+        transparent 8px,
+        transparent 14px,
+        #D4AF37 14px,
+        #D4AF37 22px,
+        transparent 22px,
+        transparent 28px
+      );
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[884px] winter-backdrop flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Mobile Header -->
+    <header class="w-full px-gutter-md pt-gutter-lg pb-gutter-md flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm">
+          <div class="w-10 h-10 rounded-full bg-primary border border-accent flex items-center justify-center shrink-0">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M3 7.5C3 6.12 4.12 5 5.5 5H18.5C19.88 5 21 6.12 21 7.5V16.5C21 17.88 19.88 19 18.5 19H5.5C4.12 19 3 17.88 3 16.5V7.5Z" stroke="#FFE088" stroke-width="1.6"></path>
+              <path d="M4 7L12 13L20 7" stroke="#FFE088" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path>
+              <circle cx="12" cy="13" r="2.2" fill="#D4AF37"></circle>
+            </svg>
+          </div>
+          <div>
+            <span class="font-headline text-headline-md text-on-surface block">El Buzón de Santa</span>
+            <span class="font-mono text-mono-sm text-accent-soft block">POLO NORTE</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mobile Navigation Toggle -->
+      <div data-component-id="tabs-with-icon" data-component-type="tabs" data-component-variant="with-icon" class="w-full">
+        <div role="tablist" aria-label="Vistas principales" class="grid grid-cols-2 gap-gutter-xs bg-surface-container border border-outline p-gutter-xs rounded-full w-full">
+          <button role="tab" id="m-tab-compose" aria-selected="true" aria-controls="m-panel-compose" tabindex="0" type="button" onclick="switchMobileView(&#39;compose&#39;)" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-sm py-gutter-sm rounded-full bg-primary text-on-primary font-label text-label-sm transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">edit_note</span>
+            <span data-design-text-token="label-sm">Escribir Carta</span>
+          </button>
+          <button role="tab" id="m-tab-history" aria-selected="false" aria-controls="m-panel-history" tabindex="-1" type="button" onclick="switchMobileView(&#39;history&#39;)" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-sm py-gutter-sm rounded-full text-on-surface-muted hover:text-on-surface font-label text-label-sm transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">history</span>
+            <span data-design-text-token="label-sm">Historial (3)</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Compact Hero -->
+      <div class="pt-gutter-xs">
+        <h1 class="font-headline text-display-lg-mobile text-on-surface text-balance">
+          Escribe tu carta al Polo Norte
+        </h1>
+        <p class="font-body text-body-md text-on-surface-muted mt-gutter-xs text-pretty">
+          Envía tus deseos y recibe una respuesta sellada por Santa.
+        </p>
+      </div>
+    </header>
+
+    <!-- Main Mobile Content -->
+    <main class="w-full px-gutter-md pb-gutter-xl flex-1 flex flex-col gap-gutter-lg">
+
+      <!-- Compose Panel -->
+      <section id="m-panel-compose" role="tabpanel" aria-labelledby="m-tab-compose" class="flex flex-col gap-gutter-lg">
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-parchment text-on-parchment border border-outline-parchment rounded-lg parchment-shadow overflow-hidden">
+          <div class="h-1.5 w-full airmail-stripe opacity-80"></div>
+          <form onsubmit="handleMobileSend(event)" class="p-gutter-lg flex flex-col gap-gutter-md">
+            <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-lg text-on-parchment" data-design-text-token="label-lg">Nombre</span>
+              <input id="m-input-name" type="text" required placeholder="¿Cómo te llamas?" class="w-full rounded-md border border-outline-parchment bg-parchment-elevated px-gutter-md py-gutter-sm font-body text-body-md text-on-parchment placeholder:text-on-parchment-muted focus:border-accent focus:ring-1 focus:ring-accent">
+            </label>
+
+            <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-lg text-on-parchment" data-design-text-token="label-lg">Edad o ciudad (opcional)</span>
+              <div class="relative flex items-center">
+                <span class="material-symbols-outlined absolute left-3 text-on-parchment-muted text-title-md pointer-events-none" aria-hidden="true">location_on</span>
+                <input id="m-input-origin" type="text" placeholder="Ej. 8 años, Madrid" class="w-full rounded-md border border-outline-parchment bg-parchment-elevated pl-10 pr-gutter-md py-gutter-sm font-body text-body-md text-on-parchment placeholder:text-on-parchment-muted focus:border-accent focus:ring-1 focus:ring-accent">
+              </div>
+            </label>
+
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-lg text-on-parchment" data-design-text-token="label-lg">Tono de respuesta</span>
+              <div class="flex flex-wrap items-center gap-gutter-xs">
+                <button type="button" aria-pressed="true" onclick="selectMobileTone(this, &#39;Clásico y cálido&#39;)" class="m-tone-pill rounded-full px-gutter-md py-gutter-xs border border-primary bg-primary text-on-primary font-label text-label-sm">Clásico y cálido</button>
+                <button type="button" aria-pressed="false" onclick="selectMobileTone(this, &#39;Divertido&#39;)" class="m-tone-pill rounded-full px-gutter-md py-gutter-xs border border-outline-parchment bg-parchment-elevated text-on-parchment font-label text-label-sm">Divertido</button>
+                <button type="button" aria-pressed="false" onclick="selectMobileTone(this, &#39;Sabio&#39;)" class="m-tone-pill rounded-full px-gutter-md py-gutter-xs border border-outline-parchment bg-parchment-elevated text-on-parchment font-label text-label-sm">Sabio</button>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between">
+                <label for="m-input-letter" class="font-label text-label-lg text-on-parchment" data-design-text-token="label-lg">Tu mensaje</label>
+                <span id="m-char-counter" class="font-mono text-mono-sm text-on-parchment-muted tabular-nums">0 / 500</span>
+              </div>
+              <textarea id="m-input-letter" rows="5" maxlength="500" required oninput="document.getElementById(&#39;m-char-counter&#39;).textContent = this.value.length + &#39; / 500&#39;" placeholder="Querido Santa..." class="w-full rounded-md border border-outline-parchment bg-parchment-elevated p-gutter-md font-body text-body-md text-on-parchment placeholder:text-on-parchment-muted focus:border-accent focus:ring-1 focus:ring-accent"></textarea>
+            </div>
+
+            <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="submit" class="w-full inline-flex items-center justify-center gap-gutter-sm bg-primary hover:bg-primary-hover text-on-primary px-gutter-lg py-gutter-md rounded-full border border-accent shadow-md transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">mark_email_read</span>
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Enviar carta al Polo Norte</span>
+            </button>
+          </form>
+        </article>
+
+        <!-- Mobile Santa Response Card -->
+        <article id="m-reply-card" hidden data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-parchment-elevated text-on-parchment border border-accent rounded-lg parchment-shadow p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between border-b border-outline-parchment pb-gutter-sm">
+            <span class="font-mono text-mono-sm text-primary">CORREO AÉREO · POLO NORTE</span>
+            <span class="font-mono text-mono-sm text-on-parchment-muted">19 DIC 2026</span>
+          </div>
+          <h3 id="m-reply-salutation" class="font-headline text-headline-md text-on-parchment">Querida Sofía,</h3>
+          <p id="m-reply-body" class="font-body text-body-md text-on-parchment text-pretty"></p>
+          <p class="font-headline italic text-headline-md text-primary">Santa Claus</p>
+          <div class="flex flex-wrap gap-gutter-sm pt-gutter-sm border-t border-outline-parchment">
+            <button type="button" onclick="document.getElementById(&#39;m-reply-card&#39;).hidden = true" class="flex-1 inline-flex items-center justify-center gap-gutter-xs bg-parchment border border-outline-parchment rounded-full py-gutter-sm px-gutter-md font-label text-label-sm text-on-parchment">
+              Escribir otra carta
+            </button>
+          </div>
+        </article>
+      </section>
+
+      <!-- Mobile History Panel -->
+      <section id="m-panel-history" role="tabpanel" aria-labelledby="m-tab-history" hidden class="flex flex-col gap-gutter-md">
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-container border border-outline rounded-lg p-gutter-md flex flex-col gap-gutter-sm">
+          <header class="flex items-start justify-between">
+            <div>
+              <h3 class="font-headline text-headline-md text-on-surface">Mateo</h3>
+              <p class="font-mono text-mono-sm text-accent-soft">18 DIC 2026 · MADRID</p>
+            </div>
+            <span class="px-gutter-sm py-gutter-xs rounded-full bg-surface-container-high font-label text-label-sm text-on-surface-muted">Divertido</span>
+          </header>
+          <p class="font-body text-body-md text-on-surface-muted">Querido Santa, este año aprendí a montar en bicicleta sin ruedines...</p>
+        </article>
+
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-container border border-outline rounded-lg p-gutter-md flex flex-col gap-gutter-sm">
+          <header class="flex items-start justify-between">
+            <div>
+              <h3 class="font-headline text-headline-md text-on-surface">Sofía García</h3>
+              <p class="font-mono text-mono-sm text-accent-soft">17 DIC 2026 · BOGOTÁ</p>
+            </div>
+            <span class="px-gutter-sm py-gutter-xs rounded-full bg-surface-container-high font-label text-label-sm text-on-surface-muted">Clásico</span>
+          </header>
+          <p class="font-body text-body-md text-on-surface-muted">Querido Santa, espero que los renos estén abrigados...</p>
+        </article>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    let mTone = 'Clásico y cálido';
+    function switchMobileView(view) {
+      const c = document.getElementById('m-panel-compose');
+      const h = document.getElementById('m-panel-history');
+      const tc = document.getElementById('m-tab-compose');
+      const th = document.getElementById('m-tab-history');
+      if (view === 'compose') {
+        c.hidden = false; h.hidden = true;
+        tc.className = 'inline-flex items-center justify-center gap-gutter-xs px-gutter-sm py-gutter-sm rounded-full bg-primary text-on-primary font-label text-label-sm transition-colors duration-state-change';
+        th.className = 'inline-flex items-center justify-center gap-gutter-xs px-gutter-sm py-gutter-sm rounded-full text-on-surface-muted hover:text-on-surface font-label text-label-sm transition-colors duration-state-change';
+      } else {
+        c.hidden = true; h.hidden = false;
+        th.className = 'inline-flex items-center justify-center gap-gutter-xs px-gutter-sm py-gutter-sm rounded-full bg-primary text-on-primary font-label text-label-sm transition-colors duration-state-change';
+        tc.className = 'inline-flex items-center justify-center gap-gutter-xs px-gutter-sm py-gutter-sm rounded-full text-on-surface-muted hover:text-on-surface font-label text-label-sm transition-colors duration-state-change';
+      }
+    }
+
+    function selectMobileTone(btn, tone) {
+      mTone = tone;
+      document.querySelectorAll('.m-tone-pill').forEach(p => {
+        p.setAttribute('aria-pressed', 'false');
+        p.className = 'm-tone-pill rounded-full px-gutter-md py-gutter-xs border border-outline-parchment bg-parchment-elevated text-on-parchment font-label text-label-sm';
+      });
+      btn.setAttribute('aria-pressed', 'true');
+      btn.className = 'm-tone-pill rounded-full px-gutter-md py-gutter-xs border border-primary bg-primary text-on-primary font-label text-label-sm';
+    }
+
+    function handleMobileSend(e) {
+      e.preventDefault();
+      const name = document.getElementById('m-input-name').value.trim() || 'Amigo';
+      const card = document.getElementById('m-reply-card');
+      document.getElementById('m-reply-salutation').textContent = `Querido/a ${name},`;
+      document.getElementById('m-reply-body').textContent = `¡Ho, ho, ho, ${name}! Tu carta llegó al Polo Norte con tono ${mTone.toLowerCase()}. Los elfos y yo la guardamos junto a la chimenea.`;
+      card.hidden = false;
+      card.scrollIntoView({ behavior: 'smooth' });
+    }
+  </script>
+
+
+</body></html>
