@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useTilt3D } from '../hooks/useTilt3D';
 import type { Letter, RequestStatus } from '../types/letter';
 import { formatPostalDate } from '../utils/dateFormat';
 import {
@@ -22,6 +23,7 @@ export function SantaReplyCard({
   onWriteAnother,
 }: SantaReplyCardProps) {
   const [copied, setCopied] = useState(false);
+  const { tiltRef, tiltHandlers } = useTilt3D<HTMLElement>({ maxTiltDeg: 3.5 });
 
   const isLoading = status === 'loading';
   const hasLetter = letter !== null;
@@ -52,8 +54,14 @@ export function SantaReplyCard({
   };
 
   return (
-    <aside aria-label="Respuesta de Santa" className="w-full">
-      <article className="bg-parchment-elevated text-on-parchment border border-accent rounded-lg parchment-shadow p-gutter-lg sm:p-gutter-xl relative min-h-[360px] flex flex-col justify-between">
+    <aside aria-label="Respuesta de Santa" className="w-full perspective-stage">
+      <article
+        ref={tiltRef}
+        {...tiltHandlers}
+        className={`tilt-card-3d tilt-card-parchment bg-parchment-elevated text-on-parchment border border-accent rounded-lg parchment-shadow p-gutter-lg sm:p-gutter-xl relative min-h-[360px] flex flex-col justify-between ${
+          hasLetter && !isLoading ? 'parchment-unfold-3d' : ''
+        }`}
+      >
         <div>
           {/* Official North Pole Stamp Header */}
           <div className="flex items-start justify-between gap-gutter-md border-b border-outline-parchment pb-gutter-md mb-gutter-md">
@@ -67,12 +75,19 @@ export function SantaReplyCard({
               </p>
             </div>
 
-            {/* Wax Seal Emblem */}
+            {/* 3D Wax Seal Emblem */}
             <div
-              className="w-12 h-12 rounded-full bg-primary border border-accent flex items-center justify-center shrink-0 shadow-sm"
+              key={hasLetter && !isLoading ? `seal-${letter.id}` : 'seal-idle'}
+              className={`w-12 h-12 rounded-full bg-primary border-2 border-accent flex items-center justify-center shrink-0 shadow-md ${
+                isLoading
+                  ? 'wax-seal-float-3d'
+                  : hasLetter
+                    ? 'wax-seal-stamp'
+                    : ''
+              }`}
               aria-hidden="true"
             >
-              <StarFilledIcon className="w-6 h-6 text-on-primary" />
+              <StarFilledIcon className="w-6 h-6 text-on-primary drop-shadow-sm" />
             </div>
           </div>
 
@@ -130,7 +145,7 @@ export function SantaReplyCard({
               </div>
             </div>
           ) : (
-            /* Initial Invitation State (prevents empty/broken side column on desktop) */
+            /* Initial Invitation State */
             <div className="py-gutter-md flex flex-col gap-gutter-md">
               <h2 className="font-headline text-headline-md text-on-parchment">
                 Esperando tu carta en el taller

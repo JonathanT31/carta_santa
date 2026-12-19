@@ -19,8 +19,6 @@ export interface CreateLetterPayload {
 
 export type RequestStatus = 'idle' | 'loading' | 'success' | 'error';
 
-export type ActiveView = 'compose' | 'history';
-
 export interface ApiSuccessResponse<T> {
   ok: true;
   data: T;

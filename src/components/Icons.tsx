@@ -317,3 +317,47 @@ export function RefreshIcon({ className = 'w-4 h-4', ...props }: IconProps) {
     </svg>
   );
 }
+
+export function SnowflakeIcon({ className = 'w-4 h-4', ...props }: IconProps) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      className={className}
+      {...props}
+    >
+      <line x1="12" x2="12" y1="2" y2="22" />
+      <line x1="2" x2="22" y1="12" y2="12" />
+      <line x1="4.93" x2="19.07" y1="4.93" y2="19.07" />
+      <line x1="19.07" x2="4.93" y1="4.93" y2="19.07" />
+      <path d="m9 4 3 2 3-2" />
+      <path d="m9 20 3-2 3 2" />
+      <path d="m4 9 2 3-2 3" />
+      <path d="m20 9-2 3 2 3" />
+    </svg>
+  );
+}
+
+export function CloseIcon({ className = 'w-4 h-4', ...props }: IconProps) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      className={className}
+      {...props}
+    >
+      <line x1="18" x2="6" y1="6" y2="18" />
+      <line x1="6" x2="18" y1="6" y2="18" />
+    </svg>
+  );
+}

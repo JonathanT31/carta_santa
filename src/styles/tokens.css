@@ -24,6 +24,19 @@
   --color-outline-parchment: #e2d9c5;
   --color-error: #ba1a1a;
   --color-on-error: #ffffff;
+  --spring-wax-easing: linear(
+    0,
+    0.04 3%,
+    0.16 6%,
+    0.58 14%,
+    1.04 24%,
+    1.15 30%,
+    1.12 37%,
+    0.98 50%,
+    0.96 58%,
+    1.01 72%,
+    1
+  );
 }
 
 @layer base {
@@ -65,66 +78,346 @@
   white-space: nowrap !important;
 }
 
-/* Subtle winter evening bokeh & falling snow */
+/* Subtle winter evening bokeh backdrop */
 .winter-backdrop {
   background-image:
-    radial-gradient(circle at 12% 18%, rgba(212, 175, 55, 0.1) 0%, transparent 32%),
-    radial-gradient(circle at 86% 12%, rgba(255, 224, 136, 0.08) 0%, transparent 28%),
-    radial-gradient(circle at 75% 82%, rgba(185, 28, 28, 0.08) 0%, transparent 35%);
+    radial-gradient(circle at 12% 18%, rgba(212, 175, 55, 0.12) 0%, transparent 34%),
+    radial-gradient(circle at 86% 12%, rgba(255, 224, 136, 0.09) 0%, transparent 30%),
+    radial-gradient(circle at 75% 82%, rgba(185, 28, 28, 0.08) 0%, transparent 36%);
 }
 
-@keyframes snowDrift {
-  0% {
-    transform: translateY(-10px) translateX(0px);
-    opacity: 0;
-  }
-  15% {
-    opacity: 0.45;
-  }
-  85% {
-    opacity: 0.35;
-  }
-  100% {
-    transform: translateY(100vh) translateX(18px);
-    opacity: 0;
-  }
+/* =========================================================
+   3-Layer Depth Parallax Snowfall (GPU Compositor Only)
+   ========================================================= */
+.snowfall-stage {
+  view-transition-name: none;
 }
 
 .snowflake {
   position: fixed;
-  top: -12px;
+  top: -14px;
   border-radius: 9999px;
-  background-color: rgba(250, 246, 240, 0.55);
+  background: radial-gradient(
+    circle at 35% 35%,
+    rgba(255, 253, 249, 0.95) 0%,
+    rgba(250, 246, 240, 0.45) 70%,
+    transparent 100%
+  );
+  opacity: 0;
   pointer-events: none;
-  animation: snowDrift linear infinite;
+  will-change: transform, opacity;
+}
+
+.snowflake-far {
+  filter: blur(0.4px);
+}
+
+.snowflake-near {
+  filter: blur(0.7px);
+  box-shadow: 0 0 8px rgba(255, 224, 136, 0.18);
+}
+
+@keyframes snowFallDepth {
+  0% {
+    transform: translate3d(0, -2vh, 0);
+    opacity: 0;
+  }
+  10% {
+    opacity: var(--flake-opacity, 0.45);
+  }
+  35% {
+    transform: translate3d(var(--flake-sway, 18px), 35vh, 0);
+  }
+  70% {
+    transform: translate3d(calc(var(--flake-sway, 18px) * -0.65), 72vh, 0);
+    opacity: var(--flake-opacity, 0.45);
+  }
+  92% {
+    opacity: calc(var(--flake-opacity, 0.45) * 0.6);
+  }
+  100% {
+    transform: translate3d(calc(var(--flake-sway, 18px) * 0.45), 104vh, 0);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .snowflake {
+    animation-name: snowFallDepth;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+  }
+}
+
+.snowfall-paused .snowflake {
+  animation-play-state: paused !important;
+}
+
+/* =========================================================
+   3D Tactile Cards, Candlelight Glare & Wax Seal Motion
+   ========================================================= */
+.perspective-stage {
+  perspective: 1100px;
+}
+
+.tilt-card-3d {
+  position: relative;
+  transform-style: preserve-3d;
+  transform: rotateX(var(--tilt-rx, 0deg)) rotateY(var(--tilt-ry, 0deg));
+  transition:
+    transform 220ms cubic-bezier(0.2, 0, 0, 1),
+    box-shadow 220ms ease-out,
+    border-color 180ms ease-out;
+}
+
+.tilt-card-3d::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: var(--glare-opacity, 0);
+  transition: opacity 240ms ease-out;
+}
+
+.tilt-card-parchment::after {
+  background: radial-gradient(
+    circle 260px at var(--glare-x, 50%) var(--glare-y, 50%),
+    rgba(212, 175, 55, 0.14),
+    transparent 65%
+  );
+}
+
+.tilt-card-pine::after {
+  background: radial-gradient(
+    circle 240px at var(--glare-x, 50%) var(--glare-y, 50%),
+    rgba(255, 224, 136, 0.11),
+    transparent 68%
+  );
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .tilt-card-pine:hover {
+    box-shadow: 0 18px 36px -12px rgba(4, 16, 12, 0.65);
+  }
+
+  .brand-seal-3d {
+    transition: transform 320ms cubic-bezier(0.2, 0, 0, 1);
+    transform-style: preserve-3d;
+  }
+
+  .group:hover .brand-seal-3d {
+    transform: perspective(400px) rotateY(-18deg) rotateX(8deg) scale(1.05);
+  }
+}
+
+/* 3D Parchment Unfold on Santa Reply Arrival */
+@keyframes parchmentUnfold3d {
+  0% {
+    opacity: 0;
+    transform: rotateX(-11deg) translate3d(0, 16px, -24px) scale(0.985);
+  }
+  100% {
+    opacity: 1;
+    transform: rotateX(var(--tilt-rx, 0deg)) rotateY(var(--tilt-ry, 0deg))
+      translate3d(0, 0, 0) scale(1);
+  }
+}
+
+/* 3D Wax Seal Spring Stamp (linear() physics easing with cubic-bezier fallback) */
+@keyframes waxSealStamp {
+  0% {
+    opacity: 0;
+    transform: scale(1.55) rotateZ(-22deg) translate3d(0, -10px, 28px);
+  }
+  35% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotateZ(0deg) translate3d(0, 0, 0);
+  }
+}
+
+/* Gentle 3D Seal Levitation while Santa is reading */
+@keyframes waxSealFloat3d {
+  0%,
+  100% {
+    transform: perspective(300px) rotateY(-14deg) rotateX(6deg) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: perspective(300px) rotateY(14deg) rotateX(-6deg) translate3d(0, -4px, 0);
+  }
+}
+
+/* 3D Reply Reveal inside Archive Card */
+@keyframes replyUnfold3d {
+  0% {
+    opacity: 0;
+    transform: perspective(800px) rotateX(-16deg) translate3d(0, -6px, 0);
+    transform-origin: top center;
+  }
+  100% {
+    opacity: 1;
+    transform: perspective(800px) rotateX(0deg) translate3d(0, 0, 0);
+    transform-origin: top center;
+  }
 }
 
 @keyframes surfaceEnter {
   from {
     opacity: 0;
-    transform: translateY(8px);
+    transform: translate3d(0, 8px, 0);
   }
   to {
     opacity: 1;
-    transform: translateY(0);
+    transform: translate3d(0, 0, 0);
   }
 }
 
-.animate-surface-enter {
-  animation: surfaceEnter 280ms cubic-bezier(0.2, 0, 0, 1) both;
+@media (prefers-reduced-motion: no-preference) {
+  .animate-surface-enter {
+    animation: surfaceEnter 280ms cubic-bezier(0.2, 0, 0, 1) both;
+  }
+
+  .parchment-unfold-3d {
+    animation: parchmentUnfold3d 420ms cubic-bezier(0.2, 0, 0, 1) both;
+  }
+
+  .wax-seal-stamp {
+    animation: waxSealStamp 620ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+    animation-timing-function: var(--spring-wax-easing);
+  }
+
+  .wax-seal-float-3d {
+    animation: waxSealFloat3d 2.4s ease-in-out infinite;
+  }
+
+  .reply-unfold-3d {
+    animation: replyUnfold3d 320ms cubic-bezier(0.2, 0, 0, 1) both;
+  }
+}
+
+/* =========================================================
+   View Transitions API between / and /historial
+   ========================================================= */
+.page-view-shell {
+  view-transition-name: page-view;
+}
+
+@keyframes viewFadeOut {
+  from {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    opacity: 0;
+    transform: translate3d(0, -8px, 0);
+  }
+}
+
+@keyframes viewFadeIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+::view-transition-old(page-view) {
+  animation: viewFadeOut 180ms cubic-bezier(0.3, 0, 1, 1) both;
+}
+
+::view-transition-new(page-view) {
+  animation: viewFadeIn 280ms cubic-bezier(0.2, 0, 0, 1) both;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .snowflake {
-    animation: none;
-    opacity: 0.2;
-  }
-
-  .animate-surface-enter {
-    animation: none;
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
   }
 }
 
+/* =========================================================
+   Native Modal Dialog (Top-Layer Animation + Scroll Containment)
+   ========================================================= */
+.santa-reply-dialog {
+  margin: auto;
+  opacity: 0;
+  transition-property: opacity, transform, display, overlay;
+  transition-duration: 280ms;
+  transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
+  transition-behavior: allow-discrete;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .santa-reply-dialog {
+    transform: perspective(1000px) rotateX(-8deg) translate3d(0, 14px, 0) scale(0.96);
+  }
+}
+
+.santa-reply-dialog:modal {
+  overscroll-behavior: contain;
+}
+
+.santa-reply-dialog::backdrop {
+  background-color: rgba(5, 18, 14, 0);
+  backdrop-filter: blur(0px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+  transition-property: background-color, backdrop-filter, display, overlay;
+  transition-duration: 280ms;
+  transition-timing-function: ease-out;
+  transition-behavior: allow-discrete;
+}
+
+.santa-reply-dialog[open]:where(:not([data-closing])) {
+  opacity: 1;
+}
+
+@starting-style {
+  .santa-reply-dialog[open]:where(:not([data-closing])) {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .santa-reply-dialog[open]:where(:not([data-closing])) {
+    transform: perspective(1000px) rotateX(0deg) translate3d(0, 0, 0) scale(1);
+  }
+
+  @starting-style {
+    .santa-reply-dialog[open]:where(:not([data-closing])) {
+      transform: perspective(1000px) rotateX(-8deg) translate3d(0, 14px, 0) scale(0.96);
+    }
+  }
+}
+
+.santa-reply-dialog[open]:where(:not([data-closing]))::backdrop {
+  background-color: rgba(5, 18, 14, 0.72);
+  backdrop-filter: blur(4px);
+}
+
+@starting-style {
+  .santa-reply-dialog[open]:where(:not([data-closing]))::backdrop {
+    background-color: rgba(5, 18, 14, 0);
+    backdrop-filter: blur(0px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .santa-reply-dialog,
+  .santa-reply-dialog::backdrop {
+    transition-duration: 120ms;
+  }
+}
+
+/* Stationery & Form Helpers */
 .parchment-shadow {
   box-shadow: 0 24px 48px -12px rgba(5, 20, 15, 0.6);
 }
@@ -143,7 +436,7 @@
   );
 }
 
-/* Validation styling only after user interaction (:user-invalid + fallback class) */
+/* Validation styling only after user interaction (:user-invalid + aria-invalid) */
 .letter-field:is(:user-invalid, [aria-invalid='true']) {
   border-color: var(--color-error);
   background-color: #fff6f6;
